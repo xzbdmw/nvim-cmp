@@ -379,7 +379,7 @@ core.confirm = function(self, e, option, callback)
     table.insert(keys, keymap.undobreak())
     feedkeys.call(table.concat(keys, ''), 'in')
   end)
-  if not require('config.cmpformat').expand then
+  if not require('config.cmpsort').expand then
     feedkeys.call(keymap.indentkeys(vim.bo.indentkeys), 'n')
     feedkeys.call('', 'n', function()
       e:execute(vim.schedule_wrap(function()
@@ -393,7 +393,7 @@ core.confirm = function(self, e, option, callback)
         end
       end))
     end)
-    require('config.cmpformat').expand = true
+    require('config.cmpsort').expand = true
     return
   end
   feedkeys.call('', 'n', function()
@@ -513,6 +513,7 @@ core.confirm = function(self, e, option, callback)
           insert_text_mode = completion_item.insertTextMode,
         })
       end
+      -- vim.api.nvim__redraw({ cursor = true })
     else
       local keys = {}
       table.insert(keys, keymap.backspace(ctx.cursor_line:sub(completion_item.textEdit.range.start.character + 1, ctx.cursor.col - 1)))

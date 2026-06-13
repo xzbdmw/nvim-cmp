@@ -29,6 +29,9 @@ end
 ---exact: Entries with exact == true will be ranked higher.
 ---@type cmp.ComparatorFunction
 compare.exact = function(entry1, entry2)
+  if vim.startswith(entry1.completion_item.label, 'ne(') or vim.startswith(entry2.completion_item.label, 'ne(') then
+    return false
+  end
   if entry1.exact ~= entry2.exact then
     if entry1:get_kind() == 9 then
       return false

@@ -130,6 +130,7 @@ ghost_text_view.text_gen = function(self, line, cursor_col, entry)
     local virt_lines = {}
     for _, l in ipairs(static_text) do
       table.insert(virt_lines, { { l, hl_group } })
+      break
     end
     return virt_lines
   end
@@ -140,6 +141,7 @@ ghost_text_view.text_gen = function(self, line, cursor_col, entry)
   if #text > 0 then
     for _, l in ipairs(vim.fn.split(text, '\n')) do
       table.insert(virt_lines, { { l, hl_group } })
+      break
     end
   end
   return virt_lines
